@@ -1,0 +1,23 @@
+@media (max-width: 768px) {
+    /* 1. Header: จัดการโครงสร้างหลักด้านบน */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* 2. Nav: จัดการกล่องเมนู */
+    nav {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* 3. Nav Links: จัดการรายละเอียดปุ่มหรือลิงก์ภายใน */
+    nav a {
+        display: block; /* แนะนำให้เพิ่มเพื่อให้ลิงก์เต็มความกว้างคลิกง่ายขึ้น */
+        width: 100%;
+        margin: 5px 0;
+        text-align: center;
+    }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คาเฟ่เชียงราย - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        a { text-decoration: none; }
+
+        /* Navigation */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { width: 95%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.85rem; padding: 5px 8px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; color: white; text-align: center; padding: 80px 20px; }
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* Filter System */
+        .filter-container { width: 95%; max-width: 1200px; margin: 30px auto; text-align: center; position: sticky; top: 70px; background: #f0f2f5; padding: 10px 0; z-index: 900; }
+        .filter-btn { 
+            background: white; border: 2px solid #1b5e20; color: #1b5e20; 
+            padding: 8px 15px; border-radius: 25px; cursor: pointer; 
+            margin: 4px; font-family: 'Prompt'; font-weight: bold; transition: 0.2s; font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: #1b5e20; color: white; }
+
+        /* Grid Layout */
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+        .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .place-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: 0.3s; }
+        .place-card:hover { transform: translateY(-5px); }
+        .place-card img { width: 100%; height: 200px; object-fit: cover; background-color: #ddd; }
+        
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .location-badge { background-color: #e8f5e9; color: #2e7d32; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; align-self: flex-start; }
+        .place-title { font-size: 1.25rem; color: #1b5e20; margin: 0 0 10px 0; font-weight: 600; }
+        .place-desc { font-size: 0.9rem; color: #555; margin-bottom: 20px; flex-grow: 1; }
+        .btn-map { border: 2px solid #1b5e20; color: #1b5e20; padding: 10px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .btn-map:hover { background: #1b5e20; color: white; }
+
+        .footer { background-color: #263238; color: white; text-align: center; padding: 40px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">☕ Chiang Rai Cafe</div>
+            <nav class="nav-links">
+    <a href="index.html">หน้าหลัก</a>
+    <a href="nature.html">ธรรมชาติ</a>
+    <a href="culture.html">ศิลปวัฒนธรรม</a>
+    <a href="cafe.html">คาเฟ่</a>
+    <a href="restaurant.html">ร้านอาหาร</a>
+    <a href="zoo.html">สวนสัตว์</a>
+    <a href="otop.html">ของฝาก</a>
+    <a href="stay.html">ที่พัก</a>
+    <a href="pub.html">ผับ & บาร์</a>
+</nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>คาเฟ่เชียงราย</h1>
+        <p>คัดมาให้แล้ว ทั่วเชียงราย แบ่งตามโซนเที่ยว</p>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterZone('all')">ทั้งหมด</button>
+        <button class="filter-btn" onclick="filterZone('zone1')">ตัวเมือง/ริมกก</button>
+        <button class="filter-btn" onclick="filterZone('zone2')">ดอยตุง/แม่ฟ้าหลวง</button>
+        <button class="filter-btn" onclick="filterZone('zone3')">ดอยแม่สลอง</button>
+        <button class="filter-btn" onclick="filterZone('zone4')">ดอยช้าง/แม่ลาว</button>
+        <button class="filter-btn" onclick="filterZone('zone5')">ผาหมี/ผาฮี้</button>
+        <button class="filter-btn" onclick="filterZone('zone6')">ฉุยฟง/รอบนอก</button>
+    </div>
+
+    <div class="container">
+        <div class="place-grid">
+
+            <div class="place-card zone1">
+                <img src="img/Baan Chivit Thamma Da.jpg" alt="Baan Chivit Thamma Da">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">Baan Chivit Thamma Da</h2>
+                    <p class="place-desc">ชีวิตธรรมดา - คาเฟ่ริมน้ำตกแต่งสไตล์อังกฤษสุดคลาสสิก บรรยากาศอบอุ่น</p>
+                    <a href="https://www.google.com/maps/search/Baan+Chivit+Thamma+Da+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone1">
+                <img src="img/Manorom Coffee.jpg" alt="Manorom Coffee">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">Manorom Coffee</h2>
+                    <p class="place-desc">มโนรมย์ - คาเฟ่สีขาวริมแม่น้ำกก พื้นที่กว้างขวาง เหมาะกับครอบครัว</p>
+                    <a href="https://www.google.com/maps/search/Manorom+Coffee+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone1">
+                <img src="img/Melt In Your Mouth.jpg" alt="Melt In Your Mouth">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">Melt In Your Mouth</h2>
+                    <p class="place-desc">คาเฟ่บรรยากาศสวนสไตล์ยุโรปริมแม่น้ำกก อาหารและขนมอร่อยมาก</p>
+                    <a href="https://www.google.com/maps/search/Melt+In+Your+Mouth+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone1">
+                <img src="img/Polar Boulangerie & Patisserie.jpg" alt="Polar">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">Polar Boulangerie & Patisserie</h2>
+                    <p class="place-desc">ร้านขนมปังและเบเกอรี่โฮมเมดคุณภาพพรีเมียม ขนมปังสดใหม่ทุกวัน</p>
+                    <a href="https://www.google.com/maps/search/Polar+Boulangerie+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone1">
+                <img src="img/Season Bakehouse.jpg" alt="Season Bakehouse">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">Season Bakehouse</h2>
+                    <p class="place-desc">คาเฟ่ขนมอบดีไซน์สวย รสชาติละมุน เหมาะสำหรับสายหวาน</p>
+                    <a href="https://www.google.com/maps/search/Season+Bakehouse+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone1">
+                <img src="img/The Roastery Chiang Rai.jpg" alt="The Roastery">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ตัวเมือง/ริมกก</span>
+                    <h2 class="place-title">The Roastery Chiang Rai</h2>
+                    <p class="place-desc">โรงคั่วกาแฟคุณภาพ คัดสรรเมล็ดกาแฟชั้นดี คอกาแฟตัวจริงต้องมา</p>
+                    <a href="https://www.google.com/maps/search/The+Roastery+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone2">
+                <img src="img/Cafe Doitung (คาเฟ่ดอยตุง).jpg" alt="Doi Tung Coffee">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ดอยตุง</span>
+                    <h2 class="place-title">Doi Tung Coffee</h2>
+                    <p class="place-desc">กาแฟดอยตุงแท้ๆ ท่ามกลางบรรยากาศสวนดอกไม้แม่ฟ้าหลวง</p>
+                    <a href="https://www.google.com/maps/search/Doi+Tung+Coffee" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone2">
+                <img src="img/viPhu Fah Café.jpg" alt="Phu Fah Café">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ดอยตุง</span>
+                    <h2 class="place-title">Phu Fah Café</h2>
+                    <p class="place-desc">ร้านกาแฟในโครงการภูฟ้า วิวสวย อากาศเย็นสบายตลอดปี</p>
+                    <a href="https://www.google.com/maps/search/Phu+Fah+Cafe+Doi+Tung" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone2">
+                <img src="img/Akha Farmville Café.jpg" alt="Akha Farmville">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ดอยตุง/แม่ยาว</span>
+                    <h2 class="place-title">Akha Farmville Café</h2>
+                    <p class="place-desc">คาเฟ่ฟาร์มแกะสุดฮิต วิวทุ่งหญ้ากว้างใหญ่บนดอย ให้อารมณ์เหมือนอยู่ต่างประเทศ</p>
+                    <a href="https://www.google.com/maps/search/Akha+Farmville" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone3">
+                <img src="img/Sweet Maesalong Café.webp" alt="Sweet Maesalong">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : แม่สลอง</span>
+                    <h2 class="place-title">Sweet Maesalong Café</h2>
+                    <p class="place-desc">จุดเช็คอินชมวิว 360 องศาบนดอยแม่สลอง ขนมและเครื่องดื่มอร่อยมาก</p>
+                    <a href="https://www.google.com/maps/search/Sweet+Maesalong+Cafe" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone3">
+                <img src="img/101.jpg" alt="101 Tea Café">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : แม่สลอง</span>
+                    <h2 class="place-title">ไร่ชา 101 Tea Café</h2>
+                    <p class="place-desc">จิบชาท่ามกลางไร่ชาขั้นบันได สัมผัสอากาศหนาวและหมอกยามเช้า</p>
+                    <a href="https://www.google.com/maps/search/101+Tea+Cafe+Mae+Salong" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone4">
+                <img src="img/dDOI CHAANG Caffè .jpg" alt="Doi Chang Coffee">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ดอยช้าง</span>
+                    <h2 class="place-title">Doi Chang Coffee Original</h2>
+                    <p class="place-desc">ต้นตำรับกาแฟดอยช้าง ชมโรงคั่วและจิบกาแฟสดจากแหล่งผลิต</p>
+                    <a href="https://www.google.com/maps/search/Doi+Chang+Coffee+Original" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone4">
+                <img src="img/Ryokan Café.jpg" alt="Ryokan Café">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : แม่สรวย/แม่ลาว</span>
+                    <h2 class="place-title">Ryokan Café</h2>
+                    <p class="place-desc">คาเฟ่สไตล์ญี่ปุ่น มีรูปปั้นโทโทโร่ตัวใหญ่ ท่ามกลางวิวทุ่งนา</p>
+                    <a href="https://www.google.com/maps/search/Ryokan+Cafe+Chiang+Rai"target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone4">
+                <img src="img/Akha Ama Coffee (ดอยช้าง).webp" alt="Akha Ama">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ดอยช้าง</span>
+                    <h2 class="place-title">Akha Ama Coffee (ดอยช้าง)</h2>
+                    <p class="place-desc">กาแฟเพื่อสังคมชื่อดัง ดีไซน์ร้านสวยงามเป็นเอกลักษณ์บนยอดดอย</p>
+                    <a href="https://www.google.com/maps/search/Akha+Ama+Doi+Chang" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone5">
+                <img src="img/กาแฟผาหมี.jpg" alt="บ้านกาแฟผาหมี">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ผาหมี/ผาฮี้</span>
+                    <h2 class="place-title">บ้านกาแฟผาหมี</h2>
+                    <p class="place-desc">จิบกาแฟชมวิวภูเขานางนอน สัมผัสวิถีอาข่าในหมู่บ้านที่เคยรับเสด็จฯ</p>
+                    <a href="https://www.google.com/maps/search/Pha+Mee+Coffee" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone5">
+                <img src="img/บ้านกาแฟผาฮี้.jpg" alt="บ้านกาแฟผาฮี้">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ผาหมี/ผาฮี้</span>
+                    <h2 class="place-title">บ้านกาแฟผาฮี้</h2>
+                    <p class="place-desc">คาเฟ่ห้อยขาชื่อดัง วิวหน้าผาอลังการ กาแฟคั่วสดใหม่จากไร่</p>
+                    <a href="https://www.google.com/maps/search/Pha+Hee+Coffee" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+
+            <div class="place-card zone6">
+                <img src="img/Choui Fong Tea Café.jpg" alt="Choui Fong">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ไร่ชา/รอบนอก</span>
+                    <h2 class="place-title">Choui Fong Tea Café</h2>
+                    <p class="place-desc">คาเฟ่ในไร่ชาฉุยฟงที่สถาปัตยกรรมสวยระดับโลก พร้อมเมนูชาเขียวสุดฟิน</p>
+                    <a href="https://www.google.com/maps/search/Choui+Fong+Tea+Cafe" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card zone6">
+                <img src="img/Lalitta Café.jpg" alt="Lalitta Café">
+                <div class="card-content">
+                    <span class="zone-badge">โซน : ไร่ชา/รอบนอก</span>
+                    <h2 class="place-title">Lalitta Café</h2>
+                    <p class="place-desc">คาเฟ่ในป่าหิมพานต์จำลอง มีละอองหมอกและน้ำตก ถ่ายรูปสวยอลังการ</p>
+                    <a href="https://www.google.com/maps/search/Lalitta+Cafe+Chiang+Rai" ttarget="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Chiang Rai Explorer | แนะนำคาเฟ่เชียงราย</p>
+    </footer>
+
+    <script>
+        function filterZone(zone) {
+            const cards = document.querySelectorAll('.place-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (zone === 'all' || card.classList.contains(zone)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

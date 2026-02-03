@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ธรรมชาติเชียงราย - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        a { text-decoration: none; }
+
+        /* Navigation */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { width: 95%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.85rem; padding: 5px 8px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/forest-7580700_1280.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 80px 20px; }
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* Filter System */
+        .filter-container { width: 95%; max-width: 1200px; margin: 30px auto; text-align: center; position: sticky; top: 70px; background: #f0f2f5; padding: 10px 0; z-index: 900; }
+        .filter-btn { 
+            background: white; border: 2px solid #1b5e20; color: #1b5e20; 
+            padding: 8px 15px; border-radius: 25px; cursor: pointer; 
+            margin: 4px; font-family: 'Prompt'; font-weight: bold; transition: 0.2s; font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: #1b5e20; color: white; }
+
+        /* Grid Layout */
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+        .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .place-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: 0.3s; }
+        .place-card:hover { transform: translateY(-5px); }
+        .place-card img { width: 100%; height: 200px; object-fit: cover; background-color: #ddd; }
+        
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .location-badge { background-color: #e8f5e9; color: #2e7d32; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; align-self: flex-start; }
+        .place-title { font-size: 1.25rem; color: #1b5e20; margin: 0 0 10px 0; font-weight: 600; }
+        .place-desc { font-size: 0.9rem; color: #555; margin-bottom: 20px; flex-grow: 1; }
+        .btn-map { border: 2px solid #1b5e20; color: #1b5e20; padding: 10px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .btn-map:hover { background: #1b5e20; color: white; }
+
+        .footer { background-color: #263238; color: white; text-align: center; padding: 40px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🌲 Chiang Rai Explorer</div>
+          <nav class="nav-links">
+    <a href="index.html">หน้าหลัก</a>
+    <a href="nature.html">ธรรมชาติ</a>
+    <a href="culture.html">ศิลปวัฒนธรรม</a> 
+    <a href="cafe.html">คาเฟ่</a>
+    <a href="restaurant.html">ร้านอาหาร</a>
+    <a href="zoo.html">สวนสัตว์</a>
+    <a href="otop.html">ของฝาก</a>
+    <a href="stay.html">ที่พัก</a>
+    <a href="pub.html">ผับ & บาร์</a>
+</nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>ธรรมชาติเชียงราย</h1>
+        <p>รวมทุกพิกัด ยอดดอย น้ำตก ถ้ำ และอ่างเก็บน้ำ</p>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterPlaces('all')">ทั้งหมด</button>
+        <button class="filter-btn" onclick="filterPlaces('mountain')">⛰️ ยอดดอย</button>
+        <button class="filter-btn" onclick="filterPlaces('water')">🌊 น้ำตก/ลำธาร</button>
+        <button class="filter-btn" onclick="filterPlaces('cave')">🕳️ ถ้ำ/อุทยาน</button>
+        <button class="filter-btn" onclick="filterPlaces('reservoir')">💧 อ่างเก็บน้ำ</button>
+        <button class="filter-btn" onclick="filterPlaces('farm')">🍃 ไร่ชา/สวนดอกไม้</button>
+    </div>
+
+    <div class="container">
+        <div class="place-grid" id="placeGrid">
+
+            <div class="place-card mountain">
+                <img src="img/S__14082054.jpg" alt="ภูชี้ดาว">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.เวียงแก่น</span>
+                    <h2 class="place-title">ภูชี้ดาว</h2>
+                    <p class="place-desc">จุดชมวิวที่มีสันเขาแหลมชี้ขึ้นฟ้า เห็นทะเลหมอกกว้างไกล</p>
+                    <a href="https://www.google.com/maps/search/ภูชี้ดาว" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+<div class="place-card mountain">
+    <img src="img/ชี้ฟ้า.jpg" alt="ภูชี้ฟ้า">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เทิง</span>
+        <h2 class="place-title">ภูชี้ฟ้า</h2>
+        <p class="place-desc">จุดชมวิวทะเลหมอกที่โด่งดังที่สุดในไทย ด้วยลักษณะหน้าผาปลายแหลมที่ยื่นชี้ไปทางฝั่งลาว พร้อมแสงอาทิตย์ยามเช้าที่สวยสะกดตา</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ภูชี้ฟ้า+เชียงราย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+            <div class="place-card mountain">
+                <img src="img/ชี้เดือน.jpg" alt="ภูชี้เดือน">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.เวียงแก่น</span>
+                    <h2 class="place-title">ภูชี้เดือน</h2>
+                    <p class="place-desc">จุดชมวิวที่เงียบสงบ ใกล้ภูชี้ดาว ชมวิวไทย-ลาวได้ 360 องศา</p>
+                    <a href="https://www.google.com/maps/search/ภูชี้เดือน" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ผาตั้ง.jpg" alt="ดอยผาตั้ง">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.เวียงแก่น</span>
+                    <h2 class="place-title">ดอยผาตั้ง</h2>
+                    <p class="place-desc">จุดชมวิวพรมแดนไทย-ลาว มีช่องเขาขาดอันเป็นเอกลักษณ์</p>
+                    <a href="https://www.google.com/maps/search/ดอยผาตั้ง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ดอยตุง.jpg" alt="ดอยตุง">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+                    <h2 class="place-title">ดอยตุง</h2>
+                    <p class="place-desc">ยอดดอยที่ตั้งของพระตำหนักดอยตุงและพระธาตุดอยตุง</p>
+                    <a href="https://www.google.com/maps/search/ดอยตุง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/แม่สลอง.jpg" alt="ดอยแม่สลอง">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+                    <h2 class="place-title">ดอยแม่สลอง</h2>
+                    <p class="place-desc">สัมผัสวิถีชีวิตชาวจีนยูนนานและชมทุ่งดอกนางพญาเสือโคร่ง</p>
+                    <a href="https://www.google.com/maps/search/ดอยแม่สลอง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ช้าง.jpg" alt="ดอยช้าง">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่สรวย</span>
+                    <h2 class="place-title">ดอยช้าง</h2>
+                    <p class="place-desc">แหล่งปลูกกาแฟที่ดีที่สุดแห่งหนึ่ง บรรยากาศหมู่บ้านบนเขาสวยงาม</p>
+                    <a href="https://www.google.com/maps/search/ดอยช้าง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ผาหมี.jpg" alt="ดอยผาหมี">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่สาย</span>
+                    <h2 class="place-title">ดอยผาหมี</h2>
+                    <p class="place-desc">หมู่บ้านชาวเขาที่มีคาเฟ่ห้อยขา และวิวภูเขานางนอน</p>
+                    <a href="https://www.google.com/maps/search/ดอยผาหมี" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ผาฮี้.jpg" alt="ดอยผาฮี้">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่สาย</span>
+                    <h2 class="place-title">ดอยผาฮี้</h2>
+                    <p class="place-desc">ขึ้นชื่อเรื่องกาแฟคุณภาพเยี่ยมและวิวหน้าผาสุดอลังการ</p>
+                    <a href="https://www.google.com/maps/search/ดอยผาฮี้" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/ผาโง้ม.jpg" alt="ดอยผาโง้ม">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.เทิง</span>
+                    <h2 class="place-title">ดอยผาโง้ม</h2>
+                    <p class="place-desc">หน้าผาหินโค้งงุ้มแปลกตา จุดเช็คอินใหม่ของสายเดินป่า</p>
+                    <a href="https://www.google.com/maps/search/ดอยผาโง้ม" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card mountain">
+                <img src="img/แม่คำ.jpg" alt="ดอยหัวแม่คำ">
+                <div class="card-content">
+                    <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+                    <h2 class="place-title">ดอยหัวแม่คำ</h2>
+                    <p class="place-desc">ชมทุ่งดอกบัวตองเหลืองสะพรั่งทั่วดอยในช่วงปลายปี</p>
+                    <a href="https://www.google.com/maps/search/ดอยหัวแม่คำ" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="place-card water">
+    <img src="img/ขุนกรณ์.jpg" alt="น้ำตกขุนกรณ์">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">น้ำตกขุนกรณ์</h2>
+        <p class="place-desc">น้ำตกที่สูงที่สุดในเชียงราย (70 เมตร) ตั้งอยู่ในวนอุทยานน้ำตกขุนกรณ์ บรรยากาศร่มรื่นและน้ำไหลแรงตลอดปี</p>
+        <a href="https://www.google.com/maps/search/น้ำตกขุนกรณ์" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/โปร่งพระบาท.jpg" alt="น้ำตกโป่งพระบาท">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (บ้านดู่)</span>
+        <h2 class="place-title">น้ำตกโป่งพระบาท</h2>
+        <p class="place-desc">น้ำตกสวยใกล้ตัวเมือง มีแก่งหินโขดหินกระจายอยู่ทั่วไป เหมาะสำหรับการพักผ่อนและเล่นน้ำกับครอบครัว</p>
+        <a href="https://www.google.com/maps/search/น้ำตกโป่งพระบาท" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/ห้วยแม่สาย.jpg" alt="น้ำตกห้วยแม่สาย">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">น้ำตกห้วยแม่สาย</h2>
+        <p class="place-desc">น้ำตก 2 ชั้นที่ยังคงความเป็นธรรมชาติสูง น้ำใสสะอาดและเย็นจัดตลอดทั้งวัน</p>
+        <a href="https://www.google.com/maps/search/น้ำตกห้วยแม่สาย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/ห้วยไคร้.jpg" alt="น้ำตกห้วยไคร้">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สาย</span>
+        <h2 class="place-title">น้ำตกห้วยไคร้</h2>
+        <p class="place-desc">น้ำตกขนาดเล็กที่ตั้งอยู่ในพื้นที่ ต.ห้วยไคร้ เป็นจุดพักผ่อนของคนท้องถิ่น บรรยากาศเงียบสงบ</p>
+        <a href="https://www.google.com/maps/search/น้ำตกห้วยไคร้" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/ห้วยแม่ซ้าย.jpg" alt="น้ำตกห้วยแม่ซ้าย">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">น้ำตกห้วยแม่ซ้าย</h2>
+        <p class="place-desc">น้ำตกขนาดกลางที่ซ่อนตัวอยู่ในป่าลึก เหมาะสำหรับผู้ที่ชอบการเดินป่าศึกษาธรรมชาติ</p>
+        <a href="https://www.google.com/maps/search/น้ำตกห้วยแม่ซ้าย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/ห้วยชมพู.jpg" alt="น้ำตกห้วยชมภู">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">น้ำตกห้วยชมภู</h2>
+        <p class="place-desc">พิกัดลับสำหรับสายธรรมชาติ ตั้งอยู่บนดอยห้วยชมภู น้ำตกไหลผ่านโขดหินสวยงาม</p>
+        <a href="https://www.google.com/maps/search/น้ำตกห้วยชมภู" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card water">
+    <img src="img/ห้วยกราก.jpg" alt="น้ำตกห้วยน้ำราก">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่จัน</span>
+        <h2 class="place-title">น้ำตกห้วยน้ำราก</h2>
+        <p class="place-desc">น้ำตกเล็กๆ ในอำเภอแม่จัน บรรยากาศร่มรื่นเขียวขจีตลอดปี</p>
+        <a href="https://www.google.com/maps/search/น้ำตกห้วยน้ำราก" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card cave">
+                <img src="img/ขุนน้ำนางนอน.jpg" alt="ถ้ำหลวง ขุนน้ำนางนอน">
+                <div class="card-content">
+                    <span class="badge">📍 อ.แม่สาย</span>
+                    <h3 class="place-title">ถ้ำหลวง ขุนน้ำนางนอน</h3>
+                    <p class="place-desc">ถ้ำประวัติศาสตร์ระดับโลกและสระมรกตขุนน้ำนางนอน</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=ถ้ำหลวง+ขุนน้ำนางนอน+เชียงราย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+<div class="place-card cave">
+    <img src="img/ผายาว.jpg" alt="ถ้ำผายาว">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.พาน</span>
+        <h2 class="place-title">ถ้ำผายาว</h2>
+        <p class="place-desc">ถ้ำหินปูนขนาดใหญ่ที่มีหินงอกหินย้อยสวยงามตามธรรมชาติ ตั้งอยู่ในพื้นที่อุทยานแห่งชาติดอยหลวง</p>
+        <a href="https://www.google.com/maps/search/ถ้ำผายาว+เชียงราย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card cave">
+    <img src="img/ถ้ำปุ่ม.jpg" alt="ถ้ำปุ่ม">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สาย</span>
+        <h2 class="place-title">ถ้ำปุ่ม</h2>
+        <p class="place-desc">ตั้งอยู่บนดอยถ้ำปุ่ม เป็นถ้ำที่มีความสูงและวิวสวยงาม มีทางเดินขึ้นที่ท้าทายสายผจญภัย</p>
+        <a href="https://www.google.com/maps/search/ถ้ำปุ่ม+เชียงราย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card cave">
+    <img src="img/อุทยานโปร่งพระบาท.jpg" alt="วนอุทยานโป่งพระบาท">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">อุทยานโป่งพระบาท</h2>
+        <p class="place-desc">พื้นที่ป่าชุมชนใกล้ตัวเมือง มีเส้นทางศึกษาธรรมชาติและเป็นที่ตั้งของน้ำตกโป่งพระบาท</p>
+        <a href="https://www.google.com/maps/search/วนอุทยานโป่งพระบาท" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card cave">
+    <img src="img/ป่าดอยตุง.jpg" alt="ป่าดอยตุง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+        <h2 class="place-title">ป่าดอยตุง</h2>
+        <p class="place-desc">โครงการฟื้นฟูสภาพป่าตามแนวพระราชดำริ จนกลายเป็นผืนป่าที่เขียวขจีและอุดมสมบูรณ์ที่สุดแห่งหนึ่ง</p>
+        <a href="https://www.google.com/maps/search/ดอยตุง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card cave">
+    <img src="img/ชุมชนดอยช้าง.jpg" alt="ป่าชุมชนดอยช้าง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สรวย</span>
+        <h2 class="place-title">ป่าชุมชนดอยช้าง</h2>
+        <p class="place-desc">ผืนป่าต้นน้ำที่ชาวบ้านช่วยกันดูแลรักษา สัมผัสอากาศเย็นและกลิ่นหอมของกาแฟดอยช้าง</p>
+        <a href="https://www.google.com/maps/search/ดอยช้าง" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+          <div class="place-card reservoir">
+    <img src="img/เชียงแสน.jpg" alt="ทะเลสาบเชียงแสน">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เชียงแสน</span>
+        <h2 class="place-title">ทะเลสาบเชียงแสน</h2>
+        <p class="place-desc">พื้นที่ชุ่มน้ำขนาดใหญ่และเขตห้ามล่าสัตว์ป่า เป็นแหล่งดูนกอพยพที่สำคัญและมีวิวพระอาทิตย์ตกที่สวยงาม</p>
+        <a href="https://www.google.com/maps/search/ทะเลสาบเชียงแสน" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card reservoir">
+    <img src="img/หนองบัวแม่สาย.png" alt="หนองบัวแม่สาย">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สาย</span>
+        <h2 class="place-title">หนองบัวแม่สาย</h2>
+        <p class="place-desc">สวนสาธารณะและหนองน้ำขนาดใหญ่ใจกลางแม่สาย เป็นสถานที่พักผ่อนและออกกำลังกายยอดนิยม</p>
+        <a href="https://www.google.com/maps/search/หนองบัวแม่สาย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card reservoir">
+    <img src="img/อ่างเก็บน้ำแม่สรวย.jpg" alt="อ่างเก็บน้ำแม่สรวย">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สรวย</span>
+        <h2 class="place-title">อ่างเก็บน้ำแม่สรวย</h2>
+        <p class="place-desc">เขื่อนขนาดใหญ่ที่มีทัศนียภาพสวยงาม มีร้านกาแฟและจุดชมวิวที่มองเห็นผืนน้ำกว้างขวาง</p>
+        <a href="https://www.google.com/maps/search/อ่างเก็บน้ำแม่สรวย" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card reservoir">
+    <img src="img/ห้วยส้าน.jpg" alt="อ่างเก็บน้ำห้วยส้าน">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ลาว</span>
+        <h2 class="place-title">อ่างเก็บน้ำห้วยส้าน</h2>
+        <p class="place-desc">อ่างเก็บน้ำบรรยากาศเงียบสงบ เป็นที่นิยมของนักปั่นจักรยานและสายแคมป์ปิ้ง</p>
+        <a href="https://www.google.com/maps/search/อ่างเก็บน้ำห้วยส้าน" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card reservoir">
+    <img src="img/ป่าแดด.jpg" alt="อ่างเก็บน้ำป่าแดด">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.ป่าแดด</span>
+        <h2 class="place-title">อ่างเก็บน้ำป่าแดด</h2>
+        <p class="place-desc">จุดชมพระอาทิตย์ตกดินที่สวยที่สุดแห่งหนึ่งในอำเภอป่าแดด บรรยากาศโล่งโปร่งสบาย</p>
+        <a href="https://www.google.com/maps/search/อ่างเก็บน้ำป่าแดด" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+            <div class="place-card farm">
+    <img src="img/สิง.jpg" alt="สิงห์ปาร์ค">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง</span>
+        <h2 class="place-title">สิงห์ปาร์ค เชียงราย (ไร่บุญรอด)</h2>
+        <p class="place-desc">แหล่งท่องเที่ยวเชิงเกษตรขนาดใหญ่ มีทั้งไร่ชา ทุ่งดอกไม้ตามฤดูกาล สวนสัตว์ และกิจกรรมแอดเวนเจอร์</p>
+        <a href="https://www.google.com/maps/search/Singha+Park+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card farm">
+    <img src="img/ดอยตุง.jpg" alt="สวนแม่ฟ้าหลวง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+        <h2 class="place-title">สวนแม่ฟ้าหลวง ดอยตุง</h2>
+        <p class="place-desc">สวนดอกไม้เมืองหนาวที่สวยงามที่สุดแห่งหนึ่งในไทย ตั้งอยู่บนดอยตุง มีดอกไม้ผลัดเปลี่ยนหมุนเวียนตลอดปี</p>
+        <a href="https://www.google.com/maps/search/Mae+Fah+Luang+Garden" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card farm">
+    <img src="img/สมเด็จย่า.jpg" alt="สวนสมเด็จย่า">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+        <h2 class="place-title">สวนสมเด็จย่า (หอแห่งแรงบันดาลใจ)</h2>
+        <p class="place-desc">สวนสวยที่ตั้งอยู่ใกล้กับพระตำหนักดอยตุง เป็นสถานที่ที่สะท้อนถึงพระราชกรณียกิจและการทรงงานของสมเด็จย่า</p>
+        <a href="https://www.google.com/maps/search/Doi+Tung+Royal+Villa" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card farm">
+    <img src="img/ไร่ชาฉุยฟง.jpg" alt="ไร่ชาฉุยฟง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่จัน</span>
+        <h2 class="place-title">ไร่ชาฉุยฟง</h2>
+        <p class="place-desc">ไร่ชาขั้นบันไดที่โด่งดังระดับโลก พร้อมคาเฟ่ดีไซน์ทันสมัยที่สามารถนั่งจิบชาชมวิวไร่ชาได้สุดลูกหูลูกตา</p>
+        <a href="https://www.google.com/maps/search/Choui+Fong+Tea" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card farm">
+    <img src="img/101.jpg" alt="ไร่ชา 101">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง</span>
+        <h2 class="place-title">ไร่ชา 101</h2>
+        <p class="place-desc">ไร่ชาเก่าแก่บนดอยแม่สลองที่เคยได้รับรางวัลชนะเลิศจากการประกวดระดับโลก มีการจัดเรียงต้นชาเป็นแถวสวยงาม</p>
+        <a href="https://www.google.com/maps/search/101+Tea+Plantation" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+
+<div class="place-card farm">
+    <img src="img/ชาวี.jpg" alt="ไร่ชาวาวี">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่สรวย</span>
+        <h2 class="place-title">ไร่ชาวาวี</h2>
+        <p class="place-desc">ต้นกำเนิดการปลูกชาบนดอยวาวี สัมผัสอากาศหนาวเย็นและวัฒนธรรมการดื่มชาที่เป็นเอกลักษณ์ของชุมชน</p>
+        <a href="https://www.google.com/maps/search/Doi+Wawee+Tea" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+<div class="place-card farm">
+    <img src="img/ัวงพุตาล.jpg" alt="ไร่ชาวังพุตาล">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง (ดอยแม่สลอง)</span>
+        <h2 class="place-title">ไร่ชาวังพุตาล</h2>
+        <p class="place-desc">โดดเด่นด้วยประติมากรรมกาน้ำชายักษ์และสิงห์ทองคู่ เป็นจุดชมวิวไร่ชาขั้นบันไดที่สวยงามและกว้างขวางบนดอยแม่สลอง</p>
+        <a href="https://www.google.com/maps/search/ไร่ชาวังพุตาล" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Chiang Rai Explorer | แนะนำเที่ยวเชียงราย</p>
+    </footer>
+
+    <script>
+        function filterPlaces(category) {
+            const cards = document.querySelectorAll('.place-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

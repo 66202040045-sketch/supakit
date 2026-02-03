@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สวนสัตว์และฟาร์ม - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base CSS --- */
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f1f8e9; color: #333; }
+        a { text-decoration: none; }
+        
+        /* Header & Nav */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #fff; }
+        .nav-links { display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.9rem; padding: 5px 10px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('img/gibbon-8573117_1920.jpg');
+            background-size: cover; background-position: center; color: white; text-align: center; padding: 80px 20px; margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* Card Styles */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+        .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .place-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s; display: flex; flex-direction: column; }
+        .place-card:hover { transform: translateY(-7px); }
+        .place-card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+
+        .animal-tag { background-color: #dcedc8; color: #558b2f; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; align-self: flex-start; margin-bottom: 10px;}
+        .place-title { font-size: 1.3rem; color: #33691e; margin: 0 0 5px 0; }
+        .place-desc { font-size: 0.95rem; color: #555; margin-bottom: 20px; flex-grow: 1; }
+        .btn-map { background-color: #fff; color: #33691e; border: 2px solid #33691e; padding: 10px; text-align: center; border-radius: 8px; font-weight: bold; transition: 0.3s; display: block; }
+        .btn-map:hover { background-color: #33691e; color: white; }
+
+        .footer { background-color: #263238; color: #ccc; text-align: center; padding: 30px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🌲 Chiang Rai Explorer</div>
+            <nav class="nav-links">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="nature.html">ธรรมชาติ</a>
+                <a href="culture.html">ศิลปวัฒนธรรม</a>
+                <a href="cafe.html">คาเฟ่</a>
+                <a href="restaurant.html">ร้านอาหาร</a>
+                <a href="zoo.html" class="active">สวนสัตว์</a>
+                <a href="otop.html">ของฝาก</a>
+                <a href="stay.html">ที่พัก</a>
+                <a href="pub.html">ผับ & บาร์</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>เพื่อนรักสัตว์โลก</h1>
+        <p>ใกล้ชิดน้องสัตว์ท่ามกลางบรรยากาศขุนเขาและธรรมชาติเชียงราย</p>
+    </div>
+
+    <div class="container">
+        <div class="place-grid">
+            
+            <div class="place-card">
+                <img src="img/Akha Farmville.jpg" alt="Akha Farmville">
+                <div class="card-content">
+                    <span class="animal-tag">🐑 ฟาร์มแกะ</span>
+                    <h2 class="place-title">Akha Farmville</h2>
+                    <p class="place-desc">ฟาร์มแกะบนดอยช้าง บรรยากาศเหมือนอยู่สวิตเซอร์แลนด์ น้องแกะน่ารักและเชื่องมาก ถ่ายรูปสวยสุดๆ</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Akha+Farmville+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/Singha Park Zoo.jpg" alt="Singha Park">
+                <div class="card-content">
+                    <span class="animal-tag">🦓 สัตว์ป่าซาฟารี</span>
+                    <h2 class="place-title">Singha Park Zoo</h2>
+                    <p class="place-desc">นั่งรถรางชมสัตว์แอฟริกา เช่น ยีราฟ ม้าลาย และวัววาตูซี สามารถให้อาหารน้องๆ ได้อย่างใกล้ชิด</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Singha+Park+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/หมู่บ้านช้างกะเหรี่ยงรวมมิตร.jpg" alt="Elephant Village">
+                <div class="card-content">
+                    <span class="animal-tag">🐘 ช้าง</span>
+                    <h2 class="place-title">หมู่บ้านช้างกะเหรี่ยงรวมมิตร</h2>
+                    <p class="place-desc">สัมผัสวิถีชีวิตควาญช้าง นั่งช้างชมธรรมชาติลุยลำน้ำกก และป้อนอาหารช้าง เป็นกิจกรรมยอดฮิต</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Karen+Ruammit+Elephant+Study+Center" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/สวนสัตว์แม่ลาว.jpg" alt="Mae Lao Zoo">
+                <div class="card-content">
+                    <span class="animal-tag">🐅 สัตว์ป่าไทย</span>
+                    <h2 class="place-title">สวนสัตว์แม่ลาว</h2>
+                    <p class="place-desc">สถานีเพาะเลี้ยงสัตว์ป่าแม่ลาว ชมสัตว์ป่าหายาก เช่น หมี นกยูง และเสือโคร่ง ในบรรยากาศร่มรื่น</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mae+Lao+Wildlife+Breeding+Station" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ศูนย์วิจัยชาน้ำมันแม่สาย.jpg" alt="Oil Tea Farm">
+                <div class="card-content">
+                    <span class="animal-tag">🦆 สัตว์ฟาร์ม</span>
+                    <h2 class="place-title">ศูนย์วิจัยชาน้ำมันแม่สาย</h2>
+                    <p class="place-desc">นอกจากพืชพรรณแล้ว ที่นี่ยังมีโซนเลี้ยงสัตว์ขนาดเล็กและแปลงเกษตรที่เหมาะแก่การเรียนรู้ของครอบครัว</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tea+Oil+Research+and+Development+Center" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ไร่รื่นรมย์ (อ.เทิง).jpg" alt="Rai Ruen Rom">
+                <div class="card-content">
+                    <span class="animal-tag">🐎 ฟาร์มเชิงเกษตร</span>
+                    <h2 class="place-title">ไร่รื่นรมย์ (อ.เทิง)</h2>
+                    <p class="place-desc">ฟาร์มออร์แกนิกที่มีกิจกรรมขี่ม้า ป้อนหญ้าสัตว์ และเรียนรู้วิถีฟาร์มเมอร์ ท่ามกลางหุบเขา</p>
+                    <a href="https://maps.google.com/?cid=17378857486096854303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" class="btn-map">🗺️ นำทางไป</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <footer class="footer"><p>© 2026 Chiang Rai Explorer | เพื่อนรักสัตว์โลก</p></footer>
+</body>
+</html>

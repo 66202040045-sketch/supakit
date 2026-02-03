@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ของฝากและสินค้า OTOP - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+   <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        a { text-decoration: none; }
+
+        /* Navigation */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { width: 95%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.85rem; padding: 5px 8px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/ผ้าทอบ้านหาดบ้าย.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 80px 20px; }
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* Filter System */
+        .filter-container { width: 95%; max-width: 1200px; margin: 30px auto; text-align: center; position: sticky; top: 70px; background: #f0f2f5; padding: 10px 0; z-index: 900; }
+        .filter-btn { 
+            background: white; border: 2px solid #1b5e20; color: #1b5e20; 
+            padding: 8px 15px; border-radius: 25px; cursor: pointer; 
+            margin: 4px; font-family: 'Prompt'; font-weight: bold; transition: 0.2s; font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: #1b5e20; color: white; }
+
+        /* Grid Layout */
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+        .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .place-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: 0.3s; }
+        .place-card:hover { transform: translateY(-5px); }
+        .place-card img { width: 100%; height: 200px; object-fit: cover; background-color: #ddd; }
+        
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .location-badge { background-color: #e8f5e9; color: #2e7d32; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; align-self: flex-start; }
+        .place-title { font-size: 1.25rem; color: #1b5e20; margin: 0 0 10px 0; font-weight: 600; }
+        .place-desc { font-size: 0.9rem; color: #555; margin-bottom: 20px; flex-grow: 1; }
+        .btn-map { border: 2px solid #1b5e20; color: #1b5e20; padding: 10px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .btn-map:hover { background: #1b5e20; color: white; }
+
+        .footer { background-color: #263238; color: white; text-align: center; padding: 40px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🌲 Chiang Rai Explorer</div>
+            <nav class="nav-links">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="nature.html">ธรรมชาติ</a>
+                <a href="culture.html">ศิลปวัฒนธรรม</a>
+                <a href="cafe.html">คาเฟ่</a>
+                <a href="restaurant.html">ร้านอาหาร</a>
+                <a href="zoo.html">สวนสัตว์</a>
+                <a href="otop.html" class="active">ของฝาก</a>
+                <a href="stay.html">ที่พัก</a>
+                <a href="pub.html">ผับ & บาร์</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>ของฝากเมืองเชียงราย</h1>
+        <p>คัดสรรสินค้า OTOP คุณภาพระดับพรีเมียมจากภูมิปัญญาท้องถิ่น</p>
+    </div>
+
+    <div class="container">
+        <div class="place-grid">
+            
+            <div class="place-card">
+                <img src="img/ร้านชาไร่ชาฉุยฟง.jpg" alt="Choui Fong Tea">
+                <div class="card-content">
+                    <span class="tag">🍵 ชาพรีเมียม</span>
+                    <h2 class="place-title">ไร่ชาฉุยฟง</h2>
+                    <p class="place-desc">แหล่งรวมชาอูหลงคุณภาพดี ผงมัทฉะ และผลิตภัณฑ์จากชามากมาย พร้อมแพ็กเกจสวยงามเหมาะเป็นของฝาก</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Choui+Fong+Tea+Plantation" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ขัวศิลปะ (Art Bridge).webp" alt="Art Bridge">
+                <div class="card-content">
+                    <span class="tag">🎨 งานศิลปะ & แฮนด์เมด</span>
+                    <h2 class="place-title">ขัวศิลปะ (Art Bridge)</h2>
+                    <p class="place-desc">เลือกซื้อสินค้าดีไซน์จากศิลปินท้องถิ่น ทั้งภาพวาด ของที่ระลึกแฮนด์เมด และเสื้อผ้าสไตล์อาร์ต</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Art+Bridge+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ตลาดแม่สาย.jpg" alt="Mae Sai Market">
+                <div class="card-content">
+                    <span class="tag">🛍️ สินค้าชายแดน</span>
+                    <h2 class="place-title">ตลาดแม่สาย</h2>
+                    <p class="place-desc">ศูนย์รวมของฝากราคาถูก ทั้งถั่วชนิดต่างๆ ขนม ผลไม้อบแห้ง และเครื่องนอนนานาชนิด</p>
+                    <a href="https://maps.google.com/?cid=17191375213241264933&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ผ้าทอบ้านหาดบ้าย.jpg" alt="Textile">
+                <div class="card-content">
+                    <span class="tag">👗 ผ้าทอพื้นเมือง</span>
+                    <h2 class="place-title">ผ้าทอบ้านหาดบ้าย</h2>
+                    <p class="place-desc">ผ้าทอลายเอกลักษณ์ของชาวไทลื้อ มีความประณีตสูง เหมาะสำหรับซื้อเป็นผ้าตัดชุดหรือผ้าคลุมไหล่</p>
+                    <a href="https://www.google.com/maps?q=20.3015,100.3855" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/ถนนคนเดินเชียงราย.jpg" alt="Night Market">
+                <div class="card-content">
+                    <span class="tag">🏮 สินค้าท้องถิ่น</span>
+                    <h2 class="place-title">ถนนคนเดินเชียงราย</h2>
+                    <p class="place-desc">แหล่งรวมสินค้า OTOP และงานฝีมือชาวบ้านที่ใหญ่ที่สุดในตัวเมือง มีทั้งของกินและของใช้พื้นเมือง</p>
+                    <a href="https://maps.google.com/?cid=9017448057010692130&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <img src="img/แม่สลอง.jpg" alt="Doi Mae Salong">
+                <div class="card-content">
+                    <span class="tag">🍵 ชาอูหลง & ผลไม้แปรรูป</span>
+                    <h2 class="place-title">ดอยแม่สลอง</h2>
+                    <p class="place-desc">แหล่งปลูกชาที่ดีที่สุด ซื้อชาอูหลงก้านอ่อน บ๊วยสามรส และถั่วคั่วสดใหม่จากหน้าสวน</p>
+                    <a href="https://maps.google.com/?cid=4340794951456578962&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" class="btn-map">🗺️ นำทางไปซื้อ</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <footer class="footer"><p>© 2026 Chiang Rai Explorer | ของฝากล้ำค่าจากเชียงราย</p></footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศิลปวัฒนธรรมเชียงราย - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Setup --- */
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f8f5f2; color: #333; scroll-behavior: smooth; }
+        a { text-decoration: none; }
+
+        /* --- Header & Nav --- */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { width: 95%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.3rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.8rem; padding: 6px 10px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* --- Banner --- */
+        .page-banner { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/วัดร่องเสือเต้น.png');
+            background-size: cover; background-position: center; color: white; text-align: center; padding: 70px 20px;
+        }
+
+        /* --- Filter System --- */
+        .filter-wrapper { width: 95%; max-width: 1200px; margin: 30px auto; text-align: center; position: sticky; top: 70px; background: #f8f5f2; padding: 10px 0; z-index: 900; }
+        .filter-btn { 
+            background: white; border: 1px solid #1b5e20; color: #1b5e20; 
+            padding: 8px 18px; border-radius: 20px; cursor: pointer; 
+            margin: 4px; font-weight: 600; font-family: 'Prompt'; transition: 0.3s; font-size: 0.85rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: #1b5e20; color: white; }
+
+        /* --- Card Grid --- */
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; padding-bottom: 60px; }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .item-card { 
+            background: white; border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; 
+            transition: 0.3s; border: 1px solid #eee;
+        }
+        .item-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .img-area { width: 100%; height: 180px; background-color: #eee; }
+        .img-area img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .content-area { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
+        .item-cat { font-size: 0.7rem; color: #8d6e63; font-weight: bold; letter-spacing: 1px; margin-bottom: 5px; }
+        .item-title { font-size: 1.15rem; margin: 0 0 10px 0; color: #2e1a14; }
+        .item-desc { font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
+        .btn-map { display: block; text-align: center; background: #f4f1ee; color: #5d4037; padding: 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+        .btn-map:hover { background: #5d4037; color: white; }
+
+        /* --- Footer --- */
+        .footer { background-color: #1b5e20; color: white; text-align: center; padding: 40px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🌲 Chiang Rai Explorer</div>
+            <nav class="nav-links">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="nature.html">ธรรมชาติ</a>
+                <a href="culture.html" class="active">ศิลปวัฒนธรรม</a> 
+                <a href="cafe.html">คาเฟ่</a>
+                <a href="restaurant.html">ร้านอาหาร</a>
+                <a href="zoo.html">สวนสัตว์</a>
+                <a href="otop.html">ของฝาก</a>
+                <a href="stay.html">ที่พัก</a>
+                <a href="pub.html">ผับ & บาร์</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <h1>ศิลปะและวัฒนธรรม</h1>
+        <p>เจาะลึกร่องรอยอารยธรรมล้านนาและงานสร้างสรรค์ระดับโลก</p>
+    </div>
+
+    <div class="filter-wrapper">
+        <button class="filter-btn active" onclick="filterItem('all')">ทั้งหมด</button>
+        <button class="filter-btn" onclick="filterItem('temple')">วัดและศาสนสถาน</button>
+        <button class="filter-btn" onclick="filterItem('museum')">พิพิธภัณฑ์และแหล่งเรียนรู้</button>
+        <button class="filter-btn" onclick="filterItem('modern')">ศิลปะร่วมสมัย</button>
+        <button class="filter-btn" onclick="filterItem('community')">ชุมชนและชาติพันธุ์</button>
+        <button class="filter-btn" onclick="filterItem('history')">โบราณสถานและประวัติศาสตร์</button>
+    </div>
+
+    <div class="container">
+        <div class="culture-grid">
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดร่องขุ่น.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดร่องขุ่น</h3>
+                    <p class="item-desc">สถาปัตยกรรมพุทธศิลป์สีขาวบริสุทธิ์ ผลงานชิ้นเอกของอาจารย์เฉลิมชัย</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=วัดร่องขุ่น&query_place_id=ChIJD5RZzt-31zARo7esjg3V_Co" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดร่องเสือเต้น.png"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดร่องเสือเต้น</h3>
+                    <p class="item-desc">วิหารสีน้ำเงินทองที่วิจิตรตระการตา ผลงานศิลปะพุทธร่วมสมัย</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=วัดร่องเสือเต้น&query_place_id=ChIJERD0pfEG1zARLAVNEwcKLOc" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดห้วยปลากั้ง.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดห้วยปลากั้ง</h3>
+                    <p class="item-desc">ชมองค์เจ้าแม่กวนอิมขนาดใหญ่และพบโชคธรรมเจดีย์ 9 ชั้น</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=วัดห้วยปลากั้ง&query_place_id=ChIJE7rdqpsG1zAR64zTj5CGWiw" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดพระแก้ว.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดพระแก้ว เชียงราย</h3>
+                    <p class="item-desc">วัดประวัติศาสตร์ที่ค้นพบพระแก้วมรกต วัดสำคัญคู่บ้านคู่เมือง</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wat+Phra+Kaew+Chiang+Rai&query_place_id=ChIJM0ZotmMG1zAR8gOSR5FZZWM" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดพระสิงห์.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดพระสิงห์ เชียงราย</h3>
+                    <p class="item-desc">พระอารามหลวงเก่าแก่ ประดิษฐานพระพุทธสิหิงค์จำลอง</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wat+Phra+Sing+Chiang+Rai&query_place_id=ChIJcWpBC2EG1zAR4I7mkDKGCVk" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดกลางเวียง.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดมิ่งเมือง / วัดกลางเวียง</h3>
+                    <p class="item-desc">วัดเก่าแก่ใจกลางเมืองที่มีศิลปะไทยล้านนาผสมผสานพม่าอย่างลงตัว</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wat+Ming+Muang+Chiang+Rai&query_place_id=ChIJERz-LwAH1zARujrJ-6LI6xQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card temple">
+                <div class="img-area"><img src="img/วัดพระธาตุดอยตุง.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">วัดและศาสนสถาน</span>
+                    <h3 class="item-title">วัดพระธาตุดอยตุง</h3>
+                    <p class="item-desc">พระธาตุประจำปีเกิดปีมะเมีย ตั้งอยู่บนยอดดอยสูงพร้อมวิวหลักล้าน</p>
+                    <a href="https://maps.google.com/?cid=16048962818036942482&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+           <div class="item-card museum">
+                <div class="img-area"><img src="img/บ้านดำ.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">พิพิธภัณฑ์</span>
+                    <h3 class="item-title">พิพิธภัณฑ์บ้านดำ (อ.ถวัลย์ ดัชนี)</h3>
+                    <p class="item-desc">กลุ่มบ้านไม้ศิลปะล้านนาที่ออกแบบโดยศิลปินแห่งชาติ รวบรวมงานศิลปะและของสะสมที่เน้นโทนสีดำอันเป็นเอกลักษณ์</p>
+                    <a href="https://maps.google.com/?cid=1883140117824239952&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card museum">
+                <div class="img-area"><img src="img/อูบคำ.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">พิพิธภัณฑ์</span>
+                    <h3 class="item-title">พิพิธภัณฑ์อูบคำ</h3>
+                    <p class="item-desc">ขุมทรัพย์อารยธรรมล้านนาและลุ่มน้ำโขง จัดแสดง "อูบทองคำ" และเครื่องแต่งกายกษัตริย์ในอดีตที่หาชมได้ยาก</p>
+                    <a href="https://maps.google.com/?cid=2450761931485203458&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card museum">
+                <div class="img-area"><img src="img/สถานแห่งชาติเชียงแสน.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">พิพิธภัณฑ์</span>
+                    <h3 class="item-title">พิพิธภัณฑสถานแห่งชาติ เชียงแสน</h3>
+                    <p class="item-desc">แหล่งรวบรวมโบราณวัตถุที่ขุดค้นได้ในเขตเมืองเก่าเชียงแสน รวมถึงพระพุทธรูปศิลปะเชียงแสนแท้ๆ</p>
+                    <a href="https://maps.google.com/?cid=1883140117824239952&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card museum">
+                <div class="img-area"><img src="img/หอฝิ่น.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">แหล่งเรียนรู้</span>
+                    <h3 class="item-title">ศูนย์วัฒนธรรมดอยตุง (หอฝิ่น)</h3>
+                    <p class="item-desc">พิพิธภัณฑ์ระดับโลกที่บอกเล่าประวัติศาสตร์ของฝิ่นผ่านนิทรรศการที่น่าตื่นตาตื่นใจ</p>
+                    <a href="https://maps.google.com/?cid=7556562816474847721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card museum">
+                <div class="img-area"><img src="img/หอศิลป์ร่วมสมัยเมืองเชียงราย.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">พิพิธภัณฑ์ศิลปะ</span>
+                    <h3 class="item-title">หอศิลป์ร่วมสมัยเมืองเชียงราย (CIAM)</h3>
+                    <p class="item-desc">พื้นที่จัดแสดงงานศิลปะร่วมสมัยระดับนานาชาติ ตั้งอยู่ใจกลางเมืองเพื่อขับเคลื่อนเชียงรายสู่เมืองศิลปะระดับสากล</p>
+                    <a href="#" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card museum">
+                <div class="img-area"><img src="img/ร.9.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ประวัติศาสตร์</span>
+                    <h3 class="item-title">พิพิธภัณฑ์รอยพระบาทรัชกาลที่ 9</h3>
+                    <p class="item-desc">ประดิษฐานรอยพระบาทจริงของ ร.9 บนแผ่นปูนปลาสเตอร์ เมื่อครั้งเสด็จพระราชดำเนินเยี่ยมราษฎร ณ ค่ายเม็งรายมหาราช</p>
+                    <a href="https://maps.google.com/?cid=6983460413498042004&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card modern">
+                <div class="img-area"><img src="img/ขัวศิลปะ (Art Bridge Chiang Rai).jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ศิลปะร่วมสมัย</span>
+                    <h3 class="item-title">ขัวศิลปะ (Art Bridge Chiang Rai)</h3>
+                    <p class="item-desc">สะพานที่เชื่อมศิลปะสู่ชุมชน เป็นศูนย์รวมนิทรรศการหมุนเวียนของศิลปินเชียงรายและโรงเรียนสอนศิลปะ</p>
+                    <a href="https://maps.google.com/?cid=6306837055078247191&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+
+            <div class="item-card modern">
+                <div class="img-area"><img src="img/Art Street ถนนคนเดินเชียงราย1.webp"></div>
+                <div class="content-area">
+                    <span class="item-cat">ศิลปะร่วมสมัย</span>
+                    <h3 class="item-title">Art Street ถนนคนเดินเชียงราย</h3>
+                    <p class="item-desc">ทุกวันเสาร์ พื้นที่นี้จะกลายเป็นหอศิลป์กลางแจ้ง ที่มีศิลปินมาวาดภาพสดและขายงานแฮนด์เมด</p>
+                    <a href="https://maps.google.com/?cid=9017448057010692130&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card modern">
+                <div class="img-area"><img src="img/สิง.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ศิลปะร่วมสมัย</span>
+                    <h3 class="item-title">ประติมากรรมร่วมสมัย สิงห์ปาร์ค</h3>
+                    <p class="item-desc">จัดแสดงงานประติมากรรมขนาดใหญ่กลางไร่ชา (เช่น รูปปั้นยักษ์) ที่เปลี่ยนไปตามเทศกาลศิลปะ</p>
+                    <a href="https://maps.google.com/?cid=17201028095391175438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card modern">
+                <div class="img-area"><img src="img/หอนาฬิกาพุทธศิลป์ อ.เฉลิมชัย.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ศิลปะร่วมสมัย</span>
+                    <h3 class="item-title">หอนาฬิกาพุทธศิลป์ อ.เฉลิมชัย</h3>
+                    <p class="item-desc">งานศิลปะที่ใช้งานได้จริง (Functional Art) สีทองอร่าม พร้อมการแสดงแสงสีเสียงยามค่ำคืน</p>
+                    <a href="https://maps.google.com/?cid=17205546584580064867&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ " class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card community">
+                <div class="img-area"><img src="img/หมู่บ้านจีนยูนนาน ดอยแม่สลอง.png"></div>
+                <div class="content-area">
+                    <span class="item-cat">ชุมชนและชาติพันธุ์</span>
+                    <h3 class="item-title">หมู่บ้านจีนยูนนาน ดอยแม่สลอง</h3>
+                    <p class="item-desc">สัมผัสวิถีชีวิตชาวจีนกองพล 93 ชิมชาชั้นดีและอาหารยูนนานแท้ๆ</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=หมู่บ้านจีนยูนนาน+ดอยแม่สลอง" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card community">
+                <div class="img-area"><img src="img/ชุมชนบ้านผาฮี้.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ชุมชนและชาติพันธุ์</span>
+                    <h3 class="item-title">ชุมชนบ้านผาฮี้ </h3>
+                    <p class="item-desc">หมู่บ้านชาวอาข่าบนดอยสูง แหล่งผลิตกาแฟคุณภาพและวิวชายแดน</p>
+                    <a href="https://maps.google.com/?cid=12651944724576029950&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card community">
+                <div class="img-area"><img src="img/หมู่บ้านกะเหรี่ยงคอยาว (แม่สาย).jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">ชุมชนและชาติพันธุ์</span>
+                    <h3 class="item-title">หมู่บ้านกะเหรี่ยงคอยาว (แม่สาย)</h3>
+                    <p class="item-desc">ชมวิถีชีวิตและการทอผ้าอันเป็นเอกลักษณ์ของชาวกะเหรี่ยงคอยาว</p>
+                    <a href="https://maps.google.com/?cid=3092860616828521359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card history">
+                <div class="img-area"><img src="img/เมืองโบราณเชียงแสน.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">โบราณสถาน</span>
+                    <h3 class="item-title">เมืองโบราณเชียงแสน</h3>
+                    <p class="item-desc">ชมกำแพงเมืองเก่าและพระธาตุเจดีย์หลวง อายุกว่าร้อยปีในเขตเมืองเก่า</p>
+                    <a href="https://maps.google.com/?cid=1653207223700185117&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card history">
+                <div class="img-area"><img src="img/สามเหลี่ยมทองคำ.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">โบราณสถาน</span>
+                    <h3 class="item-title">สามเหลี่ยมทองคำ</h3>
+                    <p class="item-desc">จุดบรรจบชายแดน 3 ประเทศ ดินแดนประวัติศาสตร์ริมฝั่งแม่น้ำโขง</p>
+                    <a href="https://maps.google.com/?cid=7533986546837913167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="item-card history">
+                <div class="img-area"><img src="img/อนุสาวรีย์พญามังราย.jpg"></div>
+                <div class="content-area">
+                    <span class="item-cat">โบราณสถาน</span>
+                    <h3 class="item-title">อนุสาวรีย์พญามังราย</h3>
+                    <p class="item-desc">ประดิษฐานใจกลางเมืองเชียงราย เพื่อระลึกถึงผู้สร้างเมืองเชียงราย</p>
+                    <a href="https://maps.google.com/?cid=11372438670517069399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Chiang Rai Explorer | แหล่งรวบรวมศิลปวัฒนธรรมล้านนา</p>
+    </footer>
+
+    <script>
+        function filterItem(category) {
+            const cards = document.querySelectorAll('.item-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

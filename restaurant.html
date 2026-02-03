@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านอาหารเชียงราย - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+   <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        a { text-decoration: none; }
+
+        /* Navigation */
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .nav-container { width: 95%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.85rem; padding: 5px 8px; border-radius: 4px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/Choui Fong Tea Café.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 80px 20px; }
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* Filter System */
+        .filter-container { width: 95%; max-width: 1200px; margin: 30px auto; text-align: center; position: sticky; top: 70px; background: #f0f2f5; padding: 10px 0; z-index: 900; }
+        .filter-btn { 
+            background: white; border: 2px solid #1b5e20; color: #1b5e20; 
+            padding: 8px 15px; border-radius: 25px; cursor: pointer; 
+            margin: 4px; font-family: 'Prompt'; font-weight: bold; transition: 0.2s; font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active { background: #1b5e20; color: white; }
+
+        /* Grid Layout */
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+        .place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .place-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: 0.3s; }
+        .place-card:hover { transform: translateY(-5px); }
+        .place-card img { width: 100%; height: 200px; object-fit: cover; background-color: #ddd; }
+        
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .location-badge { background-color: #e8f5e9; color: #2e7d32; font-size: 0.75rem; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; align-self: flex-start; }
+        .place-title { font-size: 1.25rem; color: #1b5e20; margin: 0 0 10px 0; font-weight: 600; }
+        .place-desc { font-size: 0.9rem; color: #555; margin-bottom: 20px; flex-grow: 1; }
+        .btn-map { border: 2px solid #1b5e20; color: #1b5e20; padding: 10px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        .btn-map:hover { background: #1b5e20; color: white; }
+
+        .footer { background-color: #263238; color: white; text-align: center; padding: 40px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🥘 Chiang Rai Food</div>
+            <nav class="nav-links">
+                    <a href="index.html">หน้าหลัก</a>
+    <a href="nature.html">ธรรมชาติ</a>
+    <a href="culture.html">ศิลปวัฒนธรรม</a>
+    <a href="cafe.html">คาเฟ่</a>
+    <a href="restaurant.html">ร้านอาหาร</a>
+    <a href="zoo.html">สวนสัตว์</a>
+    <a href="otop.html">ของฝาก</a>
+    <a href="stay.html">ที่พัก</a>
+    <a href="pub.html">ผับ & บาร์</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>ร้านอาหารเชียงราย</h1>
+        <p>รวม 31 พิกัดความอร่อย ตั้งแต่พื้นเมืองจนถึงพรีเมียม</p>
+    </div>
+
+   <div class="filter-container">
+    <button class="filter-btn active" onclick="filterType('all')">ทั้งหมด</button>
+    <button class="filter-btn" onclick="filterType('authentic')">รสออริจินัล</button>
+    <button class="filter-btn" onclick="filterType('riverside')">ดินเนอร์ริมน้ำกก</button>
+    <button class="filter-btn" onclick="filterType('fine')">Fine Dining</button>
+    <button class="filter-btn" onclick="filterType('street')">สตรีทฟู้ด</button>
+    <button class="filter-btn" onclick="filterType('yunnan')">จีนยูนนาน</button>
+    <button class="filter-btn" onclick="filterType('inter')">นานาชาติ</button>
+</div>
+
+    <div class="container">
+        <div class="place-grid" id="placeGrid">
+
+            <div class="place-card authentic">
+    <img src="img/น้ำเงี้ยวป้าสุข.webp" alt="น้ำเงี้ยวป้าสุข">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (สันโค้งน้อย)</span>
+        <h2 class="place-title">น้ำเงี้ยวป้าสุข</h2>
+        <p class="place-desc">"เบอร์หนึ่งเรื่องน้ำเงี้ยวและข้าวกั้นจิ๊น รสชาติเผ็ดร้อนถึงเครื่อง" เจ้าดังที่ต้องรีบไปก่อนเที่ยง</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=น้ำเงี้ยวป้าสุข+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card authentic">
+    <img src="img/ลาบสนามกีฬา.jpg" alt="ลาบสนามกีฬา">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้สนามกีฬา)</span>
+        <h2 class="place-title">ลาบสนามกีฬา (เจ้าเก่า)</h2>
+        <p class="place-desc">"ลาบคั่ว แกงอ่อม และเนื้อนึ่งน้ำพริกข่า รสเด็ดแบบคนเมืองแท้ๆ" ขวัญใจคนท้องถิ่น</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ลาบสนามกีฬา+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card authentic">
+    <img src="img/หลู้ลำ เชียงราย.webp" alt="หลู้ลำ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">หลู้ลำ เชียงราย</h2>
+        <p class="place-desc">"ร้านริมน้ำที่มีเมนูอาหารเหนือครบถ้วนที่สุด รสชาติจัดจ้าน บรรยากาศดี" เปิดมานานกว่า 40 ปี</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ร้านหลู้ลำ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card authentic">
+    <img src="img/สลุงคำ.jpg" alt="สลุงคำ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ถ.พหลโยธิน)</span>
+        <h2 class="place-title">สลุงคำ</h2>
+        <p class="place-desc">"อาหารเหนือแบบประณีต แกงฮังเลและไส้อั่วที่นี่ถือเป็นของฝากชั้นดี" รสชาติกลมกล่อมระดับพรีเมียม</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=สลุงคำ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card authentic">
+    <img src="img/ข้าวซอยป้านางคำ.jpg" alt="ข้าวซอยป้านางคำ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ย่านประตูเชียงใหม่)</span>
+        <h2 class="place-title">ข้าวซอยป้านางคำ</h2>
+        <p class="place-desc">"ข้าวซอยสูตรดั้งเดิม น้ำแกงเข้มข้น หอมเครื่องเทศ" รสชาติแบบที่คุณยายทำให้กิน</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ข้าวซอยป้านางคำ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card authentic">
+    <img src="img/ลาบแปดริ้ว.jpg" alt="ลาบแปดริ้ว">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ถ.หน้าค่าย)</span>
+        <h2 class="place-title">ลาบแปดริ้ว</h2>
+        <p class="place-desc">"ร้านลาบและอาหารพื้นเมืองอีกหนึ่งเจ้าดังที่คนท้องถิ่นเทใจให้" เมนูเนื้อย่างและต้มขมคือที่สุด</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ลาบแปดริ้ว+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+<div class="place-card riverside">
+    <img src="img/ลีลาวดี เชียงราย.jpg" alt="ลีลาวดี">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">ลีลาวดี เชียงราย</h2>
+        <p class="place-desc">"ร้านใหญ่ริมน้ำ อาหารไทย-พื้นเมืองครบ ดนตรีสดฟังสบาย" เหมาะสำหรับมื้อค่ำที่ต้องการความผ่อนคลาย</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ลีลาวดี+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card riverside">
+    <img src="img/มโนรมย์ (Manorom).jpg" alt="มโนรมย์">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ร่องเสือเต้น)</span>
+        <h2 class="place-title">มโนรมย์ (Manorom)</h2>
+        <p class="place-desc">"เน้นอาหารไทยฟิวชั่นและอาหารยุโรป บรรยากาศหรูหราคลาสสิก" ร้านสีขาวริมน้ำสุดโรแมนติก</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=มโนรมย์+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card riverside">
+    <img src="img/เอกโอชา.jpg" alt="เอกโอชา">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">เอกโอชา</h2>
+        <p class="place-desc">"ร้านอาหารขนาดใหญ่ดั้งเดิม เหมาะกับครอบครัว มีเมนูปลาแม่น้ำเยอะ" มาตรฐานความอร่อยคู่เมืองเชียงราย</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=เอกโอชา+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card riverside">
+    <img src="img/The River (เดอะ ริเวอร์).avif" alt="The River">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">The River (เดอะ ริเวอร์)</h2>
+        <p class="place-desc">"ร้านอาหารบรรยากาศโมเดิร์นริมน้ำ วิวสวยและเงียบสงบ" เหมาะสำหรับคนที่ชอบความเป็นส่วนตัว</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=The+River+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card riverside">
+    <img src="img/ครัวศิลปิน.jpg" alt="ครัวศิลปิน">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">ครัวศิลปิน</h2>
+        <p class="place-desc">"ร้านอาหารกึ่งอาร์ตแกลเลอรีริมน้ำ บรรยากาศอบอุ่น รสชาติกลมกล่อม" เสพงานศิลป์พร้อมมื้ออร่อย</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ครัวศิลปิน+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card riverside">
+    <img src="img/สวนอาหารชายน้ำ.jpg" alt="สวนอาหารชายน้ำ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ริมน้ำกก)</span>
+        <h2 class="place-title">สวนอาหารชายน้ำ</h2>
+        <p class="place-desc">"ร้านอาหารสไตล์สวนอาหารดั้งเดิม เน้นวัตถุดิบสดใหม่จากแม่น้ำ" วิวโค้งน้ำกกที่สวยงาม</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=สวนอาหารชายน้ำ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+<div class="place-card fine">
+    <img src="img/Locus Native Food Lab.jpg" alt="Locus Native Food Lab">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ท่าสุด)</span>
+        <h2 class="place-title">Locus Native Food Lab</h2>
+        <p class="place-desc">"ยืนหนึ่งเรื่อง Chef’s Table ที่หยิบวัฒนธรรมเหนือมาตีความใหม่" ประสบการณ์ที่คนรักอาหารต้องมาสัมผัส</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Locus+Native+Food+Lab" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card fine">
+    <img src="img/มาลองเต๊อะ.jpg" alt="มาลองเต๊อะ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ขัวศิลปะ)</span>
+        <h2 class="place-title">มาลองเต๊อะ</h2>
+        <p class="place-desc">"อาหารเหนือแนวอาร์ตที่ใชวัตถุดิบออร์แกนิก จัดจานสวยระดับพรีเมียม" อร่อยทั้งรูปและรส</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=มาลองเต๊อะ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card fine">
+    <img src="img/ผาม (Paam).jpg" alt="ผาม">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้หอนาฬิกา)</span>
+        <h2 class="place-title">ผาม (Paam)</h2>
+        <p class="place-desc">"อาหารเหนือร่วมสมัย รสชาติเข้าถึงง่ายแต่มีความคิดสร้างสรรค์สูง" บรรยากาศคาเฟ่กึ่งร้านอาหาร</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ผาม+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card fine">
+    <img src="img/Favola (เลอ เมอริเดียน).jpg" alt="Favola">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (Le Meridien)</span>
+        <h2 class="place-title">Favola (เลอ เมอริเดียน)</h2>
+        <p class="place-desc">"ร้านอาหารอิตาเลียนระดับ Fine Dining ที่ดีที่สุดในเชียงราย" วัตถุดิบนำเข้าชั้นเลิศ</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Favola+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card fine">
+    <img src="img/Le Petit Cafe (The Legend).jpg" alt="Le Petit Cafe">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (The Legend)</span>
+        <h2 class="place-title">Le Petit Cafe (The Legend)</h2>
+        <p class="place-desc">"เด่นเรื่องอาหารฝรั่งเศสแบบดั้งเดิมริมน้ำ" บรรยากาศเงียบสงบราวกับอยู่ในสวนส่วนตัว</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Le+Petit+Cafe+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+<div class="place-card yunnan">
+    <img src="img/ร้านอาหารดีดี (Didi).jpg" alt="ร้านดีดี">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง (แม่สลอง)</span>
+        <h2 class="place-title">ร้านอาหารดีดี (Didi)</h2>
+        <p class="place-desc">"ร้านอาหารจีนยูนนานชื่อดัง ขาหมูหมั่นโถวและเป็ดอบชาคือที่สุด" บรรยากาศยอดดอย</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ดีดี+ดอยแม่สลอง" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card yunnan">
+    <img src="img/อิ่ม.webp" alt="อิ่มโภชนา">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง (แม่สลอง)</span>
+        <h2 class="place-title">อิ่มโภชนา</h2>
+        <p class="place-desc">"เน้นอาหารป่าและอาหารจีนยูนนานรสเข้มข้น" ขาหมูหมั่นโถวเจ้าดังที่ใครมาก็ต้องกิน</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=อิ่มโภชนา+ดอยแม่สลอง" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card yunnan">
+    <img src="img/ร้านอาหารสโมสรดอยตุง.jpg" alt="สโมสรดอยตุง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.แม่ฟ้าหลวง (ดอยตุง)</span>
+        <h2 class="place-title">ร้านอาหารสโมสรดอยตุง</h2>
+        <p class="place-desc">"มีเมนูอาหารยูนนานและอาหารโครงการหลวงที่คัดสรรมาอย่างดี" ผักสดอร่อยมาก</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ครัวตำหนัก+ดอยตุง" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/Accha Authentic Indian.webp" alt="Accha">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (หอนาฬิกา)</span>
+        <h2 class="place-title">Accha Authentic Indian</h2>
+        <p class="place-desc">"ร้านอาหารอินเดียรสชาติแท้ๆ ตกแต่งสวยงามกลางเมือง" นาน (Naan) อบใหม่หอมกรุ่น</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Accha+Authentic+Indian+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/Oak & Awe Coffee House.webp" alt="Oak & Awe">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้รพ.เชียงราย)</span>
+        <h2 class="place-title">Oak & Awe Coffee House</h2>
+        <p class="place-desc">"เด่นเรื่องอาหารเช้าสไตล์ตะวันตกและพาสต้า" รสชาติโฮมเมดที่ใส่ใจทุกรายละเอียด</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Oak+Awe+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/The Hungry Wolf's.webp" alt="Hungry Wolf's">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ถ.พหลโยธิน)</span>
+        <h2 class="place-title">The Hungry Wolf's</h2>
+        <p class="place-desc">"สเต็กและเบอร์เกอร์ชิ้นโตสไตล์อเมริกันที่คนต่างชาติในเชียงรายนิยม" สายเนื้อห้ามพลาด</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=The+Hungry+Wolfs+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/Hungry Bear.jpg" alt="Hungry Bear">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้ป่าตึง)</span>
+        <h2 class="place-title">Hungry Bear</h2>
+        <p class="place-desc">"ร้านอาหารอิตาเลียน-นานาชาติ ราคาน่ารัก รสชาติถูกปากคนไทย" พาสต้าและพิซซ่าเตาถ่าน</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hungry+Bear+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/Yakiniku San.webp" alt="Yakiniku San">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ย่านสนามบิน)</span>
+        <h2 class="place-title">Yakiniku San</h2>
+        <p class="place-desc">"ร้านปิ้งย่างญี่ปุ่นพรีเมียมสำหรับคนรักเนื้อวัว" เนื้อวากิวลายสวยละลายในปาก</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Yakiniku+San+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card inter">
+    <img src="img/Krua Seoul (ครัวโซล).jpg" alt="Krua Seoul">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้บิ๊กซี)</span>
+        <h2 class="place-title">Krua Seoul (ครัวโซล)</h2>
+        <p class="place-desc">"อาหารเกาหลีรสชาติต้นตำรับ เครื่องเคียงจัดเต็ม" เหมือนยกโซลมาไว้เชียงราย</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ครัวโซล+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+<div class="place-card street">
+    <img src="img/เนื้อวัวรสเยี่ยม.jpg" alt="เนื้อวัวรสเยี่ยม">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (หน้า รร.สามัคคี)</span>
+        <h2 class="place-title">เนื้อวัวรสเยี่ยม</h2>
+        <p class="place-desc">"ก๋วยเตี๋ยวเนื้อและข้าวแกงกะหรี่เอ็นเนื้อ เจ้าเก่าแก่หน้าโรงเรียนสามัคคี" ความอร่อยหลักสิบที่หาใครเทียบยาก</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=เนื้อวัวรสเยี่ยม+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card street">
+    <img src="img/ข้าวมันไก่.webp" alt="ข้าวมันไก่จักพรรดิ">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ใกล้วัดเจ็ดยอด)</span>
+        <h2 class="place-title">ข้าวมันไก่จักพรรดิ</h2>
+        <p class="place-desc">"ข้าวมันไก่เนื้อนุ่ม น้ำจิ้มรสเด็ดที่เป็นขวัญใจคนเมือง" ต้มและสับกันจานต่อจาน</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ข้าวมันไก่เจ้ายุทธ+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card street">
+    <img src="img/ก๋วยเตี๋ยว ป.เนื้อตุ๋น เชียงราย.webp" alt="ป.สว่าง">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ห้าแยกพ่อขุนฯ)</span>
+        <h2 class="place-title">ก๋วยเตี๋ยวหมูตุ๋น ป.สว่าง</h2>
+        <p class="place-desc">"หมูตุ๋นยาจีนเปื่อยกำลังดี น้ำซุปหอมหวาน" อิ่มท้องในราคาสบายกระเป๋า</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ก๋วยเตี๋ยวหมูตุ๋น+ป.สว่าง+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+
+<div class="place-card street">
+    <img src="img/ข้าวต้มมีนา.jpg" alt="ข้าวต้มมีนา">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (ถ.พหลโยธิน)</span>
+        <h2 class="place-title">ข้าวต้มมีนา</h2>
+        <p class="place-desc">"ร้านข้าวต้มกุ๊ยริมทางที่กับข้าวอร่อยทุกอย่าง ราคาเป็นมิตร" เปิดบริการถึงดึกดื่น</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ข้าวต้มมีนา+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+
+<div class="place-card street">
+    <img src="img/ร้านสหรส.webp" alt="สหรส">
+    <div class="card-content">
+        <span class="location-badge">📍 อ.เมือง (หอนาฬิกา)</span>
+        <h2 class="place-title">ร้านสหรส</h2>
+        <p class="place-desc">"ต้มเลือดหมูจิงจูฉ่ายเจ้าแรกๆ ของเชียงราย มื้อเช้าที่ทุกคนต้องแวะ" สดชื่นด้วยผักจิงจูฉ่ายสด</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=สหรส+ต้มเลือดหมู+เชียงราย" target="_blank" class="btn-map">🗺️ นำทาง</a>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Chiang Rai Explorer | แหล่งรวมความอร่อยทั่วเชียงราย</p>
+    </footer>
+
+    <script>
+        function filterType(type) {
+            const cards = document.querySelectorAll('.place-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (type === 'all' || card.classList.contains(type)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

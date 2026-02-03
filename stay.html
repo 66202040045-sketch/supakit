@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ที่พักแนะนำ - Chiang Rai Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Theme (ตรีมเดียวกัน) --- */
+        * { box-sizing: border-box; }
+        body { font-family: 'Prompt', sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; }
+        a { text-decoration: none; transition: 0.3s; }
+
+        .header { background-color: #1b5e20; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: bold; color: #fff; }
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.85rem; padding: 6px 12px; border-radius: 5px; }
+        .nav-links a:hover, .nav-links a.active { background-color: #ffc107; color: #1b5e20; font-weight: bold; }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; 
+            height: 300px; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; color: white; text-align: center; margin-bottom: 40px;
+        }
+        .hero-banner h1 { font-size: 2.8rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+        /* Card Grid System */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding-bottom: 60px; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; border: 1px solid #eee; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+
+        .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-tag { font-size: 0.75rem; font-weight: bold; color: #1b5e20; background: #e8f5e9; padding: 4px 12px; border-radius: 20px; align-self: flex-start; margin-bottom: 12px; }
+        .card-title { font-size: 1.25rem; margin: 0 0 10px 0; color: #2d3436; }
+        .card-text { font-size: 0.9rem; color: #636e72; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+
+        .btn-map { 
+            background-color: transparent; color: #1b5e20; border: 2px solid #1b5e20; 
+            padding: 10px; text-align: center; border-radius: 10px; font-weight: bold; display: block;
+        }
+        .btn-map:hover { background-color: #1b5e20; color: white; }
+
+        .footer { background-color: #1b5e20; color: #eee; text-align: center; padding: 30px; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🌲 Chiang Rai Explorer</div>
+            <nav class="nav-links">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="nature.html">ธรรมชาติ</a>
+                <a href="culture.html">ศิลปวัฒนธรรม</a>
+                <a href="cafe.html">คาเฟ่</a>
+                <a href="restaurant.html">ร้านอาหาร</a>
+                <a href="zoo.html">สวนสัตว์</a>
+                <a href="otop.html">ของฝาก</a>
+                <a href="stay.html" class="active">ที่พัก</a>
+                <a href="pub.html">ผับ & บาร์</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero-banner">
+        <h1>ที่พักแนะนำ</h1>
+        <p>พักผ่อนเอนกาย ในบรรยากาศสุดพิเศษที่เชียงราย</p>
+    </div>
+
+    <div class="container">
+        <div class="card-grid">
+
+            <div class="card">
+                <img src="img/เลอ เมอริเดียน เชียงราย.jpg" class="card-img">
+                <div class="card-body">
+                    <span class="card-tag">⭐ 5 ดาว / ริมน้ำ</span>
+                    <h3 class="card-title">เลอ เมอริเดียน เชียงราย</h3>
+                    <p class="card-text">รีสอร์ตหรูริมแม่น้ำกก โดดเด่นด้วยต้นจามจุรียักษ์คู่ และสถาปัตยกรรมที่ผสมผสานความทันสมัยกับล้านนา</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Le+Meridien+Chiang+Rai+Resort" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img/Mori Natural Farm.jpg" class="card-img">
+                <div class="card-body">
+                    <span class="card-tag">🏡 ฟาร์มสเตย์ / มินิมอล</span>
+                    <h3 class="card-title">Mori Natural Farm</h3>
+                    <p class="card-text">ที่พักสไตล์ฟาร์มญี่ปุ่นบนดอยแม่กรณ์ บรรยากาศเงียบสงบ อบอุ่น มีน้องหมาอาคิตะคอยต้อนรับ</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mori+Natural+Farm+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img/The River (เดอะ ริเวอร์).avif" class="card-img">
+                <div class="card-body">
+                    <span class="card-tag">🏨 ในเมือง / วิวสวย</span>
+                    <h3 class="card-title">เดอะ ริเวอร์รี บาย กะตะธานี</h3>
+                    <p class="card-text">โรงแรมหรูใจกลางเมืองเชียงราย วิวแม่น้ำแบบพาโนรามา พร้อมสวนน้ำและสิ่งอำนวยความสะดวกครบครัน</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=The+Riverie+by+Katathani" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img/คาทิลิยา มอนเทน รีสอร์ต.jpg" class="card-img">
+                <div class="card-body">
+                    <span class="card-tag">⛰️ บนดอย / พรีเมียม</span>
+                    <h3 class="card-title">คาทิลิยา มอนเทน รีสอร์ต</h3>
+                    <p class="card-text">รีสอร์ตหรูท่ามกลางหุบเขาที่แม่จัน ห้องพักกว้างขวาง ชมทะเลหมอกได้จากระเบียงห้อง</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Katiliya+Mountain+Resort+and+Spa" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="img/โฮมสเตย์บ้านผาฮี้.jpg" class="card-img">
+                <div class="card-body">
+                    <span class="card-tag">☁️ โฮมสเตย์ / วิวหลักล้าน</span>
+                    <h3 class="card-title">โฮมสเตย์บ้านผาฮี้</h3>
+                    <p class="card-text">สัมผัสวิถีชีวิตชาวอาข่า พักผ่อนท่ามกลางไร่กาแฟและทะเลหมอกในราคาสุดคุ้ม</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Phahi+Village+Chiang+Rai" target="_blank" class="btn-map">🗺️ นำทางไปที่นี่</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Chiang Rai Explorer | คัดสรรที่พักที่ดีที่สุดเพื่อคุณ</p>
+    </footer>
+
+</body>
+</html>
